@@ -323,6 +323,15 @@ img { max-width: 100%; height: auto; display: block; }
    CTA). With nothing between them, the default 72px left the screenshot adrift,
    so pull it up under the badge. */
 .hero .badge-link { margin-bottom: 2.5rem; }
+/* Quiet note under the badge (2026-11-30, Mike: "add Apple TV coming soon").
+   Plain text only: no second badge, no Apple TV artwork. */
+.hero .badge-link:has(+ .hero-soon) { margin-bottom: .875rem; }
+.hero-soon {
+  font-size: .9375rem;
+  letter-spacing: -.01em;
+  color: var(--text-hero-muted);
+  margin: 0 0 2.5rem;
+}
 
 /* Hero screenshot — floats forward with depth and a colored glow bleed */
 .hero-screenshot {
