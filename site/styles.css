@@ -325,7 +325,19 @@ img { max-width: 100%; height: auto; display: block; }
 .hero .badge-link { margin-bottom: 2.5rem; }
 /* Quiet note under the badge (2026-11-30, Mike: "add Apple TV coming soon").
    Plain text only: no second badge, no Apple TV artwork. */
-.hero .badge-link:has(+ .hero-soon) { margin-bottom: .875rem; }
+/* Mac badge plus the inactive Apple TV badge, side by side (2026-11-30). */
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: .875rem;
+}
+.hero .hero-badges .badge-link { margin-bottom: 0; }
+@media (max-width: 480px) {
+  .hero-badges img { height: 44px; width: auto; }
+}
 .hero-soon {
   font-size: .9375rem;
   letter-spacing: -.01em;
